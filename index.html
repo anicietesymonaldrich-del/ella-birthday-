@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ♡</title>
+<script type="text/plain" id="site-content">
+# =====================================================================
+#  EDIT HERE. This is the ONLY part you need to change.
+#  - Change the text after each "=" sign. No quotes needed.
+#  - Lines starting with # are notes and are ignored.
+#  - Keep each item on ONE line. Don't change the [section names].
+#  - You can type {name}, {nickname} or {Nickname} inside any text.
+# =====================================================================
+
+[basics]
+name = Ella
+nickname = bal
+# Birthday as MONTH-DAY with two digits, e.g. 12-20. Leave empty to hide the countdown.
+birthday = 12-20
+page title = For You, {name} ♡
+menu logo = {name} ♡
+
+[top]
+title = For You, {name}
+subtitle = A little something made just for you.
+
+[greeting]
+title = Happy Birthday, {name}
+text = Today is all about you. I hope it feels as warm as you make my days, and that this new year of your life is gentle and kind to you.
+
+[letter]
+greeting = My {nickname},
+intro = Happy birthday. I wanted to give you something I made myself, so here it is, built one line at a time with you in mind.
+closing = I love you, {nickname}. ♡
+
+# Each line below = one paragraph shown after she taps "Read the whole letter".
+# Add a paragraph: add a new line. Remove one: delete its line.
+[letter paragraphs]
+Thank you for being in my life. I’m grateful for the big moments, but also for the ordinary ones: the random talks, the small check-ins, the times we laugh over nothing.
+I appreciate your patience with me and the way you care. I don’t always say it well, so I’m putting it here where you can read it again.
+I hope this year gives you reasons to smile, rest when you need it, and good things for everything you’re working toward. I’m happy I get to cheer for you.
+
+# PHOTOS: one line per photo:   filename | caption
+# Put your pictures in the folder named  images  (beside index.html).
+# Write the name WITHOUT the ending (photo1, not photo1.jpg) and the site
+# looks in images/ and finds photo1.jpg, .jpeg or .png (also .JPG/.PNG).
+# To add a photo: add a new line. If a picture isn't found, a pink placeholder shows.
+[photos]
+photo1 | Where it started
+photo2 | My favorite smile
+photo3 | Just us
+photo4 | More to come ♡
+
+# SPECIAL MESSAGES: one line per card:   front title | message when tapped
+[reasons]
+Your smile | Your smile makes ordinary days special.
+The little things | I appreciate the little things you do.
+Our moments | You make beautiful memories worth keeping.
+Your heart | The way you care makes people feel they matter.
+Your strength | You keep going, even on hard days. I admire that.
+Just you | I like who I get to be when I’m with you.
+
+[surprise]
+message = {Nickname}, if you ever doubt how much you matter, come back to this page. Of all the things I could build, I wanted this one to be for you. I choose you, and I’m looking forward to making more memories together.
+
+[closing]
+title = Happy Birthday, {name}!
+text = Always remember that you are appreciated, celebrated, and loved.
+signature = With love, your {nickname} ♡
+
+# Music player. Put your audio file in the folder named  audio  (beside index.html).
+# It starts only when she taps Play. Names are case-sensitive: use lowercase.
+[music]
+file = audio/marry-me.mp3
+title = Marry Me
+artist = Jason Derulo
+</script>
+<style>
+:root{--blush:#f7d6df;--cream:#fdf6ee;--paper:#fffdfb;--white:#fff;--rose:#a8566c;--ink:#4a2e37;
+--serif:ui-serif,'New York',Georgia,serif;--sans:-apple-system,system-ui,'Helvetica Neue',sans-serif;--script:'Snell Roundhand','Apple Chancery','Brush Script MT',cursive;--navbg:rgba(253,246,238,.92);--shadow:0 18px 45px -22px rgba(122,56,76,.4);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--navbg:rgba(36,23,28,.92);--blush:#4a2a36;--cream:#24171c;--paper:#322128;--white:#2b1c22;--rose:#f0a9bb;--ink:#f8e9ed;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--cream);color:var(--ink);font:1.05rem/1.7 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:1rem}
+section{padding:6rem 1.25rem;text-align:center;position:relative}
+section:nth-of-type(even){background:linear-gradient(var(--cream),var(--blush),var(--cream))}
+.wrap{max-width:960px;margin:auto}
+button{font:600 1rem var(--sans);cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.btn{background:var(--rose);color:var(--white);border:0;border-radius:99px;padding:.9rem 1.8rem;box-shadow:var(--shadow);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+#loader{position:fixed;inset:0;z-index:50;background:var(--cream);display:grid;place-items:center;font-size:4rem;color:var(--rose);animation:bye .6s 1.4s forwards}
+#loader span{animation:beat .9s infinite}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@keyframes beat{50%{transform:scale(1.25)}}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--rose);z-index:30}
+nav{position:fixed;top:4px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.25rem;background:var(--navbg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav a{color:inherit;text-decoration:none}
+.brand{font:1.6rem var(--script);color:var(--rose)}
+#links{display:flex;gap:1.3rem;list-style:none}
+.icon{background:none;border:1px solid var(--rose);border-radius:99px;padding:.3rem .8rem}
+#menu{display:none}
+.right{display:flex;gap:.5rem;align-items:center}
+@media(max-width:720px){#menu{display:block}#links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;text-align:center;padding:1rem;background:var(--paper);box-shadow:var(--shadow)}#links.open{display:flex}}
+#home{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 20% 25%,var(--blush),transparent 45%),radial-gradient(circle at 80% 75%,var(--blush),transparent 50%),var(--cream)}
+#home h1{font-size:clamp(3rem,12vw,6.5rem);font-style:italic}
+#home p{margin:1rem 0 2rem}
+#count{margin-top:1.5rem;color:var(--rose);font-weight:600}
+.float{position:fixed;bottom:-30px;color:var(--rose);pointer-events:none;z-index:15;animation:rise linear forwards}
+@keyframes rise{10%{opacity:.7}to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.big{font:clamp(3.2rem,11vw,6rem)/1.2 var(--script);color:var(--rose)}
+.text{max-width:34rem;margin:1rem auto}
+.paper{max-width:620px;margin:auto;text-align:left;background:var(--paper);padding:2.5rem 1.75rem;border-radius:6px;box-shadow:var(--shadow);border-top:8px solid var(--blush)}
+.paper p{margin-bottom:1rem;font-family:var(--serif)}
+.paper h3{font:2rem var(--script);color:var(--rose);margin-bottom:1rem}
+#full,#secret{animation:reveal .9s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(20px);filter:blur(6px)}}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin-top:2.5rem}
+figure{background:var(--paper);padding:.8rem .8rem 1rem;border-radius:12px;box-shadow:var(--shadow);transform:rotate(-2deg);transition:transform .35s}
+figure:nth-child(even){transform:rotate(2deg)}
+figure:hover{transform:rotate(0) translateY(-8px)}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+figcaption{font:1.4rem var(--script);margin-top:.6rem}
+#reasons-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+.reason{min-height:150px;padding:1.5rem;border:1px solid var(--blush);border-radius:20px;background:var(--paper);box-shadow:var(--shadow);transition:transform .25s,background .25s}
+.reason:hover{transform:translateY(-4px)}
+.reason[aria-expanded=true]{background:var(--blush);font:italic 1.15rem/1.5 var(--serif);animation:reveal .5s}
+#secret{margin-top:2rem}
+.heart{font-size:3rem;color:var(--rose);display:inline-block;animation:beat 1.2s infinite}
+footer{text-align:center;padding:6rem 1.25rem 5rem;background:var(--blush)}
+footer .sign{font:2rem var(--script);margin-top:2rem}
+.player{position:fixed;left:1rem;bottom:1rem;z-index:20;max-width:calc(100vw - 7.5rem);display:flex;align-items:center;gap:.6rem;padding:.4rem .9rem .4rem .4rem;background:var(--paper);border:1px solid var(--blush);border-radius:99px;box-shadow:var(--shadow)}
+.pbtn{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--rose);color:var(--white);display:grid;place-items:center;transition:transform .25s}
+.pbtn:hover{transform:scale(1.07)}
+.pbtn .i-pause,.player.playing .i-play{display:none}
+.player.playing .i-pause{display:block}
+.pinfo{display:flex;flex-direction:column;min-width:0;line-height:1.2;text-align:left}
+.pinfo b{font:italic 400 .95rem var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo span{font-size:.72rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;height:4px;background:var(--rose);border-radius:2px}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+.player.playing .eq i:nth-child(2){animation-delay:.2s}
+.player.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:14px}}
+.player.missing .pbtn{opacity:.5}
+.tap{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);z-index:21;white-space:nowrap;border:0;border-radius:99px;padding:.8rem 1.5rem;background:var(--rose);color:var(--white);font:italic 400 1.05rem var(--serif);box-shadow:var(--shadow);animation:tapin .7s 1.5s both,glow 2.2s 2.2s infinite}
+@keyframes tapin{from{opacity:0;transform:translate(-50%,14px)}}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(168,86,108,.2)}}
+#top{position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--paper)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}#loader{display:none!important}.float{display:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><span>♡</span></div>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <a class="brand" id="brand" href="#home"></a>
+  <ul id="links">
+    <li><a href="#greeting">Greeting</a></li><li><a href="#letter">Letter</a></li><li><a href="#memories">Memories</a></li><li><a href="#reasons">Reasons</a></li><li><a href="#surprise">Surprise</a></li>
+  </ul>
+  <div class="right">
+    <button class="icon" id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<main>
+<section id="home">
+  <div>
+    <h1 id="h-title"></h1>
+    <p id="h-sub"></p>
+    <button class="btn" id="open">Open Your Surprise</button>
+    <p id="count" hidden></p>
+  </div>
+</section>
+
+<section id="greeting">
+  <h2 class="big" id="g-title"></h2>
+  <p class="text" id="g-text"></p>
+</section>
+
+<section id="letter">
+  <h2>A letter for you</h2>
+  <article class="paper">
+    <h3 id="l-greet"></h3>
+    <p id="l-intro"></p>
+    <div id="full" hidden></div>
+    <button class="btn" id="read" aria-expanded="false" aria-controls="full">Read the whole letter</button>
+  </article>
+</section>
+
+<section id="memories">
+  <div class="wrap"><h2>Our memories</h2><div id="gallery"></div></div>
+</section>
+
+<section id="reasons">
+  <div class="wrap"><h2>Reasons you’re special</h2><p>Tap a card.</p><div id="reasons-list"></div></div>
+</section>
+
+<section id="surprise">
+  <h2>There’s one more thing</h2>
+  <button class="btn" id="last" aria-controls="secret" aria-expanded="false">One Last Surprise</button>
+  <div id="secret" class="paper" hidden>
+    <p style="text-align:center"><span class="heart" aria-hidden="true">♥</span></p>
+    <p id="s-msg"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2 class="big" id="f-title"></h2>
+  <p class="text" id="f-text"></p>
+  <p class="sign" id="f-sign"></p>
+</footer>
+<audio id="bgm" preload="metadata" loop></audio>
+<button id="tapplay" class="tap" hidden>Tap to play our song ♡</button>
+<div id="player" class="player" role="group" aria-label="Music player">
+  <button id="mplay" class="pbtn" aria-pressed="false" aria-label="Play music">
+    <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  </button>
+  <div class="pinfo"><b id="m-title"></b><span id="m-artist"></span></div>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</div>
+<button class="icon" id="top" aria-label="Back to top" hidden>↑ Top</button>
+
+<script>
+// ---- Reads the EDIT HERE text above and builds the SITE settings ----
+const RAW = document.getElementById("site-content").textContent;
+const LISTS = { "letter paragraphs": 1, "photos": 1, "reasons": 1 };
+const data = {}; let cur = null;
+RAW.split("\n").forEach(line => {
+  line = line.replace(/\r/g, "").trim();
+  if (!line || line.charAt(0) === "#") return;
+  const h = line.match(/^\[(.+)\]$/);
+  if (h) { cur = h[1].toLowerCase().trim(); data[cur] = LISTS[cur] ? [] : {}; return; }
+  if (!cur) return;
+  if (LISTS[cur]) data[cur].push(line);
+  else { const i = line.indexOf("="); if (i > 0) data[cur][line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim(); }
+});
+const g = (s, k) => (data[s] && data[s][k]) || "";
+const pair = l => { const i = l.indexOf("|"); return i < 0 ? [l.trim(), ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; };
+const SITE = {
+  name: g("basics", "name") || "Ella", nickname: g("basics", "nickname") || "bal", birthday: g("basics", "birthday"),
+  pageTitle: g("basics", "page title"), brandText: g("basics", "menu logo"),
+  hero: { title: g("top", "title"), subtitle: g("top", "subtitle") },
+  greeting: { title: g("greeting", "title"), text: g("greeting", "text") },
+  letter: { greeting: g("letter", "greeting"), intro: g("letter", "intro"), paragraphs: data["letter paragraphs"] || [], closing: g("letter", "closing") },
+  photos: (data.photos || []).map(l => { const p = pair(l); return { file: p[0], caption: p[1] }; }),
+  reasons: (data.reasons || []).map(pair),
+  surprise: { message: g("surprise", "message") },
+  closing: { title: g("closing", "title"), text: g("closing", "text"), signature: g("closing", "signature") },
+  musicFile: g("music", "file") || "audio/marry-me.mp3", musicTitle: g("music", "title") || "Our song", musicArtist: g("music", "artist")
+};
+// Tries photo1.jpg, .jpeg, .png (any capitalization) until one loads
+function candidates(f) {
+  if (!f) return [];
+  f = f.replace(/^\/+/, "");                 // never start with "/" (GitHub Pages needs relative paths)
+  if (f.indexOf("/") < 0) f = "images/" + f;  // plain names are looked up inside images/
+  const m = f.match(/^(.*?)(\.(jpe?g|png|webp|gif))?$/i), base = m[1], out = [];
+  if (m[2]) out.push(f);
+  [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG", ".webp"].forEach(e => { if (out.indexOf(base + e) < 0) out.push(base + e); });
+  return out;
+}
+
+// ---- Page logic: you don't need to edit anything below this line ----
+const $ = s => document.querySelector(s);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+// Replaces {name}, {nickname}, {Nickname} inside any text from config.js
+const T = s => s.replace(/\{name\}/g, SITE.name).replace(/\{nickname\}/g, SITE.nickname).replace(/\{Nickname\}/g, cap(SITE.nickname));
+const put = (id, text) => { $("#" + id).textContent = T(text); };
+
+// Fill the page with the text from config.js
+document.title = T(SITE.pageTitle);
+put("brand", SITE.brandText);
+put("h-title", SITE.hero.title); put("h-sub", SITE.hero.subtitle);
+put("g-title", SITE.greeting.title); put("g-text", SITE.greeting.text);
+put("l-greet", SITE.letter.greeting); put("l-intro", SITE.letter.intro);
+SITE.letter.paragraphs.concat(SITE.letter.closing || []).forEach(t => {
+  const p = document.createElement("p"); p.textContent = T(t); $("#full").append(p);
+});
+put("s-msg", SITE.surprise.message);
+put("f-title", SITE.closing.title); put("f-text", SITE.closing.text); put("f-sign", SITE.closing.signature);
+
+
+SITE.photos.forEach((p, i) => {
+  const holder = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#f7d6df"/><text x="200" y="260" font-size="34" text-anchor="middle" fill="#a8566c" font-family="Georgia">Photo ${i + 1} ♡</text></svg>`);
+  const fig = document.createElement("figure"), img = new Image(), cap = document.createElement("figcaption");
+  const tries = candidates(p.file); let k = 0;
+  img.loading = "lazy"; img.decoding = "async";
+  img.onerror = () => { k++; if (k < tries.length) img.src = tries[k]; else { img.onerror = null; img.src = holder; } };
+  img.src = tries.length ? tries[0] : holder;
+  img.alt = "Memory with " + SITE.name + ": " + p.caption;
+  cap.textContent = p.caption;
+  fig.append(img, cap);
+  $("#gallery").append(fig);
+});
+
+SITE.reasons.forEach(([title, message]) => {
+  const b = document.createElement("button");
+  b.className = "reason";
+  b.textContent = title + " ♡";
+  b.setAttribute("aria-expanded", "false");
+  b.onclick = () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open);
+    b.textContent = open ? message : title + " ♡";
+  };
+  $("#reasons-list").append(b);
+});
+
+function hearts(n) {
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement("span");
+    h.className = "float";
+    h.textContent = Math.random() > .3 ? "♥" : "✦";
+    h.setAttribute("aria-hidden", "true");
+    h.style.cssText = `left:${Math.random() * 95}%;font-size:${12 + Math.random() * 18}px;animation-duration:${5 + Math.random() * 5}s;animation-delay:${Math.random() * 2}s;opacity:0`;
+    h.onanimationend = () => h.remove();
+    document.body.append(h);
+  }
+}
+hearts(10);
+setInterval(() => !document.hidden && hearts(1), 1800);
+
+$("#open").onclick = () => { $("#greeting").scrollIntoView(); hearts(30); };
+$("#read").onclick = e => {
+  const show = $("#full").hidden;
+  $("#full").hidden = !show;
+  e.target.setAttribute("aria-expanded", show);
+  e.target.textContent = show ? "Fold the letter" : "Read the whole letter";
+};
+$("#last").onclick = e => {
+  $("#secret").hidden = false;
+  e.target.setAttribute("aria-expanded", "true");
+  hearts(35);
+  $("#secret").scrollIntoView({ block: "center" });
+};
+
+const menu = $("#menu"), links = $("#links");
+function setMenu(open) {
+  links.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+menu.onclick = () => setMenu(!links.classList.contains("open"));
+links.onclick = () => setMenu(false);
+
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  $("#top").hidden = scrollY < 500;
+}
+addEventListener("scroll", onScroll, { passive: true });
+$("#top").onclick = () => scrollTo({ top: 0 });
+
+if (SITE.birthday) {
+  const [m, d] = SITE.birthday.split("-").map(Number);
+  const tick = () => {
+    const now = new Date();
+    let next = new Date(now.getFullYear(), m - 1, d);
+    const today = now.getMonth() === m - 1 && now.getDate() === d;
+    if (!today && next < now) next.setFullYear(now.getFullYear() + 1);
+    let s = Math.floor((next - now) / 1000);
+    $("#count").hidden = false;
+    $("#count").textContent = today ? "Today is your day ♡" :
+      `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s until your birthday`;
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+// Music player: plays only when the visitor taps Play (no autoplay)
+const bgm = $("#bgm"), mbtn = $("#mplay"), mwrap = $("#player");
+put("m-title", SITE.musicTitle); put("m-artist", SITE.musicArtist);
+function paintPlayer() {
+  const on = !bgm.paused;
+  mwrap.classList.toggle("playing", on);
+  mbtn.setAttribute("aria-pressed", on);
+  mbtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
+}
+const tap = $("#tapplay");
+["play", "pause", "ended"].forEach(ev => bgm.addEventListener(ev, paintPlayer));
+bgm.addEventListener("play", () => { tap.hidden = true; });
+bgm.addEventListener("error", () => { mwrap.classList.add("missing"); tap.hidden = true; put("m-artist", "Audio file not found"); });
+function showTap() { if (bgm.paused && !mwrap.classList.contains("missing")) tap.hidden = false; }
+bgm.src = SITE.musicFile.replace(/^\/+/, "");   // relative path, e.g. audio/marry-me.mp3
+function startMusic() { const r = bgm.play(); if (r && r.catch) r.catch(() => {}); }
+mbtn.onclick = () => { if (bgm.paused) startMusic(); else bgm.pause(); };
+tap.onclick = startMusic;
+// Try to start automatically. Browsers (iPhone Safari included) usually block this,
+// so if it doesn't start, the "Tap to play our song" button appears.
+const auto = bgm.play();
+if (auto && auto.catch) auto.catch(showTap);
+setTimeout(showTap, 1500);
+</script>
+</body>
+</html>
