@@ -42,9 +42,9 @@ I appreciate your patience with me and the way you care. I don’t always say it
 I hope this year gives you reasons to smile, rest when you need it, and good things for everything you’re working toward. I’m happy I get to cheer for you.
 
 # PHOTOS: one line per photo:   filename | caption
-# Put your pictures in the folder named  images  (beside index.html).
+# Put your pictures beside index.html OR inside a folder named  images.
 # Write the name WITHOUT the ending (photo1, not photo1.jpg) and the site
-# looks in images/ and finds photo1.jpg, .jpeg or .png (also .JPG/.PNG).
+# finds photo1.jpg, .jpeg or .png (also .JPG/.PNG) in either place.
 # To add a photo: add a new line. If a picture isn't found, a pink placeholder shows.
 [photos]
 photo1 | Where it started
@@ -69,8 +69,8 @@ title = Happy Birthday, {name}!
 text = Always remember that you are appreciated, celebrated, and loved.
 signature = With love, your {nickname} ♡
 
-# Music player. Put your audio file in the folder named  audio  (beside index.html).
-# It starts only when she taps Play. Names are case-sensitive: use lowercase.
+# Music player. Put your audio file beside index.html OR inside a folder named  audio.
+# Either place works. It starts only when she taps Play. Names are case-sensitive.
 [music]
 file = audio/marry-me.mp3
 title = Marry Me
@@ -260,10 +260,13 @@ const SITE = {
 function candidates(f) {
   if (!f) return [];
   f = f.replace(/^\/+/, "");                 // never start with "/" (GitHub Pages needs relative paths)
-  if (f.indexOf("/") < 0) f = "images/" + f;  // plain names are looked up inside images/
-  const m = f.match(/^(.*?)(\.(jpe?g|png|webp|gif))?$/i), base = m[1], out = [];
-  if (m[2]) out.push(f);
-  [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG", ".webp"].forEach(e => { if (out.indexOf(base + e) < 0) out.push(base + e); });
+  // Plain names are looked up beside index.html first, then inside images/
+  const dirs = f.indexOf("/") < 0 ? ["", "images/"] : [""], out = [];
+  dirs.forEach(d => {
+    const m = (d + f).match(/^(.*?)(\.(jpe?g|png|webp|gif))?$/i), base = m[1];
+    if (m[2]) out.push(d + f);
+    [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG", ".webp"].forEach(e => { if (out.indexOf(base + e) < 0) out.push(base + e); });
+  });
   return out;
 }
 
@@ -386,9 +389,17 @@ function paintPlayer() {
 const tap = $("#tapplay");
 ["play", "pause", "ended"].forEach(ev => bgm.addEventListener(ev, paintPlayer));
 bgm.addEventListener("play", () => { tap.hidden = true; });
-bgm.addEventListener("error", () => { mwrap.classList.add("missing"); tap.hidden = true; put("m-artist", "Audio file not found"); });
+let mi = 0;
+bgm.addEventListener("error", () => {
+  mi++;
+  if (mi < musicTries.length) { bgm.src = musicTries[mi]; const r = bgm.play(); if (r && r.catch) r.catch(showTap); return; }
+  mwrap.classList.add("missing"); tap.hidden = true; put("m-artist", "Audio file not found");
+});
 function showTap() { if (bgm.paused && !mwrap.classList.contains("missing")) tap.hidden = false; }
-bgm.src = SITE.musicFile.replace(/^\/+/, "");   // relative path, e.g. audio/marry-me.mp3
+// Relative paths only: tries audio/marry-me.mp3 first, then marry-me.mp3 beside index.html
+const musicPath = SITE.musicFile.replace(/^\/+/, ""), flat = musicPath.split("/").pop();
+const musicTries = flat !== musicPath ? [musicPath, flat] : [musicPath];
+bgm.src = musicTries[0];
 function startMusic() { const r = bgm.play(); if (r && r.catch) r.catch(() => {}); }
 mbtn.onclick = () => { if (bgm.paused) startMusic(); else bgm.pause(); };
 tap.onclick = startMusic;
